@@ -1,12 +1,12 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/portal-icon-light.svg">
-    <img src="assets/portal-icon-dark.svg" alt="Spotify Portal for Backstage" width="72">
+    <source media="(prefers-color-scheme: dark)" srcset="plugins/portal/assets/portal-icon-light.svg">
+    <img src="plugins/portal/assets/portal-icon-dark.svg" alt="Spotify Portal for Backstage" width="72">
   </picture>
 </p>
 
 <p align="center">
-  Set up, diagnose, search, and operate Spotify Portal from Claude Code, Codex, and Cursor.
+  Spotify Portal plugins for Claude Code, Codex, and Cursor: operate Portal through focused CLI workflows, and cut agent token spend by routing I/O-heavy work to AiKA modes.
 </p>
 
 ## Highlights
@@ -21,6 +21,11 @@
 
 [Spotify Portal for Backstage](https://backstage.spotify.com/docs/portal) is Spotify's managed internal developer portal. This plugin gives coding agents focused workflows for the Portal CLI.
 
+This repository is a multi-plugin marketplace:
+
+- **portal** — focused workflows for the Portal CLI (setup, diagnostics, search, service briefings, actions).
+- **shunt** — routes I/O-heavy agent work (bulk file reads, boilerplate generation) to AiKA modes running cheaper worker models, via the Portal CLI actions registry. See [`plugins/shunt/README.md`](plugins/shunt/README.md).
+
 The workflow skills are bundled as plugin behavior. They are not published or installed as standalone skill packages.
 
 ## Installation
@@ -30,6 +35,7 @@ The workflow skills are bundled as plugin behavior. They are not published or in
 ```bash
 claude plugin marketplace add spotify/portal-ai-plugins
 claude plugin install portal@portal
+claude plugin install shunt@portal   # optional: token-saving AiKA delegation
 ```
 
 Start a new Claude Code session, then run:

@@ -1,18 +1,26 @@
 {
   "name": "portal",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "owner": {
     "name": "Spotify Portal"
+  },
+  "metadata": {
+    "description": "Official Spotify Portal plugin marketplace for AI coding tools.",
+    "version": "0.2.0",
+    "pluginRoot": "plugins/"
   },
   "plugins": [
     {
       "name": "portal",
+      "source": "portal",
       "version": "0.1.0",
-      "description": "Set up, diagnose, search, and operate Spotify Portal from Cursor through focused workflows and the Portal CLI.",
-      "source": {
-        "source": "url",
-        "url": "https://github.com/spotify/portal-ai-plugins.git"
-      }
+      "description": "Set up, diagnose, search, and operate Spotify Portal from Cursor through focused workflows and the Portal CLI."
+    },
+    {
+      "name": "shunt",
+      "source": "shunt",
+      "version": "0.2.0",
+      "description": "Shunts I/O-heavy work to AiKA modes to save tokens. Hooks block large file reads and redirect to bulk-reader/code-writer scripts backed by the Portal CLI."
     }
   ]
 }

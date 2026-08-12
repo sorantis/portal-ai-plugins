@@ -1,10 +1,15 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "portal",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Official Spotify Portal plugin marketplace for AI coding tools.",
   "owner": {
     "name": "Spotify Portal"
+  },
+  "metadata": {
+    "description": "Official Spotify Portal plugin marketplace for AI coding tools.",
+    "version": "0.2.0",
+    "pluginRoot": "./plugins"
   },
   "plugins": [
     {
@@ -16,10 +21,19 @@
       },
       "homepage": "https://backstage.spotify.com/docs/portal",
       "repository": "https://github.com/spotify/portal-ai-plugins",
-      "source": {
-        "source": "url",
-        "url": "https://github.com/spotify/portal-ai-plugins.git"
+      "source": "./plugins/portal",
+      "category": "developer-tools"
+    },
+    {
+      "name": "shunt",
+      "description": "Shunts I/O-heavy work to AiKA modes to save tokens. Hooks block large file reads and redirect to bulk-reader/code-writer scripts backed by the Portal CLI.",
+      "version": "0.2.0",
+      "author": {
+        "name": "Dimitri Mazmanov"
       },
+      "homepage": "https://backstage.spotify.com/docs/portal",
+      "repository": "https://github.com/spotify/portal-ai-plugins",
+      "source": "./plugins/shunt",
       "category": "developer-tools"
     }
   ]

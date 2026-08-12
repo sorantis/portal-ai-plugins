@@ -1,0 +1,24 @@
+{
+  "name": "portal",
+  "interface": {
+    "displayName": "Spotify Portal"
+  },
+  "plugins": [
+    {
+      "name": "portal",
+      "source": {
+        "source": "local",
+        "path": "./plugins/portal"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "shunt",
+      "source": {
+        "source": "local",
+        "path": "./plugins/shunt"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
