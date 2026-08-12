@@ -1,0 +1,39 @@
+{
+  "name": "shunt",
+  "version": "0.2.0",
+  "description": "Shunts I/O-heavy work to AiKA modes to save tokens. Hooks block large file reads and redirect to bulk-reader/code-writer scripts backed by the Portal CLI.",
+  "author": {
+    "name": "Dimitri Mazmanov"
+  },
+  "homepage": "https://backstage.spotify.com/docs/portal",
+  "repository": "https://github.com/spotify/portal-ai-plugins",
+  "license": "Apache-2.0",
+  "keywords": [
+    "token-optimization",
+    "model-routing",
+    "delegation",
+    "aika"
+  ],
+  "skills": "./skills/",
+  "hooks": "./hooks/hooks.json",
+  "interface": {
+    "displayName": "Shunt",
+    "shortDescription": "Route I/O-heavy work to cheap AiKA modes",
+    "longDescription": "Shunt routes I/O-heavy coding-agent work — bulk file reading and boilerplate generation — to AiKA modes running cheaper worker models, keeping file contents out of the frontier model's context. Delegation goes through the Portal CLI actions registry, with hooks that enforce the routing where the host supports them.",
+    "developerName": "Spotify Portal",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write",
+      "CLI"
+    ],
+    "websiteURL": "https://backstage.spotify.com/docs/portal",
+    "privacyPolicyURL": "https://backstage.spotify.com/spotify-for-backstage-terms/privacy-policy/",
+    "termsOfServiceURL": "https://backstage.spotify.com/terms-of-service/",
+    "defaultPrompt": [
+      "Summarize what this service does across its main files.",
+      "Generate tests for this file following the existing test patterns."
+    ],
+    "brandColor": "#1DB954"
+  }
+}

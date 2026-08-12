@@ -1,0 +1,17 @@
+#!/bin/bash
+# Cursor beforeReadFile adapter. Translates Cursor's hook protocol to the
+# canonical check and back: Cursor sends {file_path, ...} on stdin and
+# expects {permission, agent_message}; the canonical hooks speak Claude's
+# {tool_input: ...} / {decision, reason} dialect (which Codex also uses).
+#
+# Cursor has no offset/limit on reads, so nothing is lost in translation.
+
+DIR="$(cd "$(dirname "$0")/.." && pwd)"
+
+out=$(jq -c '{tool_input: {file_path: .file_path}}' | "$DIR/check-file-size")
+
+if [ "$(printf '%s' "$out" | jq -r '.decision')" = "block" ]; then
+  printf '%s' "$out" | jq '{permission: "deny", agent_message: .reason}'
+else
+  echo '{"permission": "allow"}'
+fi

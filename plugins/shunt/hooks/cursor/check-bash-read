@@ -1,0 +1,14 @@
+#!/bin/bash
+# Cursor beforeShellExecution adapter. Translates Cursor's {command, cwd}
+# input into the canonical check's Claude-dialect input, and the
+# {decision, reason} verdict into Cursor's {permission, agent_message}.
+
+DIR="$(cd "$(dirname "$0")/.." && pwd)"
+
+out=$(jq -c '{tool_input: {command: .command}}' | "$DIR/check-bash-read")
+
+if [ "$(printf '%s' "$out" | jq -r '.decision')" = "block" ]; then
+  printf '%s' "$out" | jq '{permission: "deny", agent_message: .reason}'
+else
+  echo '{"permission": "allow"}'
+fi

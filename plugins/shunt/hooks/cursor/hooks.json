@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "beforeReadFile": [
+      {
+        "command": "./hooks/cursor/check-file-size"
+      }
+    ],
+    "beforeShellExecution": [
+      {
+        "command": "./hooks/cursor/check-bash-read",
+        "matcher": "^(cat|head|tail|less|more) "
+      }
+    ]
+  }
+}
